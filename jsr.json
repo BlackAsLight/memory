@@ -1,0 +1,7 @@
+{
+  "name": "@doctor/memory",
+"version": "0.0.0",
+"license": "MIT",
+"exports": "./out/mod.ts",
+"exclude": ["!./out/*"]
+}
