@@ -7,13 +7,13 @@ interface WasmExport {
 
 const wasm = (await WebAssembly
   .instantiateStreaming(fetch(new URL("./mod.wasm", import.meta.url))))
-  .instance
-  .exports as unknown as WasmExport;
+  .instance.exports as unknown as WasmExport;
 
 export const memory: WebAssembly.Memory = wasm.memory;
 export const alloc: (len: number) => number = wasm.alloc;
 export const free: (ptr: number, len: number) => void = wasm.free;
 
+const table = new WebAssembly.Table({ initial: 1, element: "anyfunc" });
 export async function instantiateStreaming<T>(
   source: Response | Promise<Response>,
   imports: Record<string, WebAssembly.ImportValue> = {},
@@ -48,11 +48,9 @@ export async function instantiateStreaming<T>(
       free,
       __stack_pointer: wasm.__stack_pointer,
       __memory_base: new WebAssembly.Global({ value: "i32" }, base),
-      __table_base: new WebAssembly.Global({ value: "i32" }, 0),
-      __indirect_function_table: new WebAssembly.Table({
-        initial: tableSize,
-        element: "anyfunc",
-      }),
+      __table_base: new WebAssembly
+        .Global({ value: "i32" }, table.grow(tableSize)),
+      __indirect_function_table: table,
     },
   });
   (exports.__wasm_apply_data_relocs as () => void)?.();
