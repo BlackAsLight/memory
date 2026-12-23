@@ -1,4 +1,5 @@
 .*
+!.github/
 !.gitignore
 node_modules/
-out/
+zig-out/

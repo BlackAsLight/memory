@@ -1,7 +1,7 @@
 {
   "name": "@doctor/memory",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "license": "MIT",
-  "exports": "./out/mod.ts",
-  "exclude": ["!./out/*"]
+  "exports": "./zig-out/mod.ts",
+  "exclude": ["!zig-out/*", ".github/"]
 }
